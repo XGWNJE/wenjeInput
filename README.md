@@ -4,15 +4,18 @@
 
 ## 分场景预设
 
-1. **IDE 与 Agent 混排（`AgentAndIDE`）**
-   - 覆盖：`Antigravity`、`VS Code`、`Cursor`、`Windsurf`、`Trae`、`Zed`、`IntelliJ IDEA`、`PyCharm`、`CLion`、`RustRover`
+1. **IDE、AI 工具与技术写作（`AgentAndIDE`）**
+   - 覆盖：
+     - **AI / 现代编辑器**：`Antigravity`、`VS Code`（含 Insiders）、`Cursor`、`Windsurf`、`Trae`、`Zed`、`Kiro`、`Void`
+     - **JetBrains & 传统 IDE**：`IDEA`、`PyCharm`、`WebStorm`、`GoLand`、`CLion`、`RustRover`、`Rider`、`PhpStorm`、`DataGrip`、`RubyMine`、`Android Studio`、`Fleet`、`Visual Studio`、`Sublime Text`、`Notepad++`、`Eclipse`、`Qt Creator`、`DevEco Studio`、`HBuilderX`
+     - **笔记 / API / 数据库**：`Obsidian`、`Typora`、`Notion`、`Postman`、`Apifox`、`DBeaver`、`Navicat`
    - 行为：保留中文打字体验，但常用编程/Markdown 符号 `( ) [ ] { } " ' ` : ; / \ < > | ~ ^` 强制输出英文半角。
    - 快捷短语：
      - `;cb` → ```` ``` ````
      - `;sh` / `;ps` / `;py` / `;js` / `;ts` / `;json` → 对应语言代码块头并换行
      - `;md` → `- [ ] `
-2. **纯终端与命令行（`TerminalApps`）**
-   - 覆盖：`Windows Terminal`、`pwsh`、`powershell`、`cmd`、`mintty`、`WezTerm`、`Alacritty`
+2. **纯终端、Shell 与 SSH 客户端（`TerminalApps`）**
+   - 覆盖：`Windows Terminal`、`pwsh`、`powershell`、`cmd`、`WezTerm`、`Alacritty`、`Kitty`、`Hyper`、`Tabby`、`Warp`、`Rio`、`Git Bash (mintty)`、`ConEmu`、`Cmder`、`Xshell`、`MobaXterm`、`SecureCRT`、`PuTTY`、`FinalShell`、`Electerm`、`WindTerm`
    - 行为：切入终端窗口时尝试自动切换为英文输入状态，同时复用半角符号强制规则兜底。
 3. **日常办公与浏览器（默认放行）**
    - 不在以上两组中的软件（微信、浏览器、记事本等）完全不受影响，保留原生中文标点（`、`、`（）`、`“”`）。

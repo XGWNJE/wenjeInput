@@ -11,27 +11,39 @@
 ^!p::Suspend()  ; Ctrl + Alt + P：临时暂停/恢复所有热键与规则
 ^!i::MsgBox("当前窗口进程名: " WinGetProcessName("A")) ; Ctrl + Alt + I：查看当前窗口进程名
 
-; --- 场景分组定义（按需增删进程名） ---
-; 1. IDE 与 Agent 混排场景：保留中文输入，常用编程/Markdown 符号强制半角 + 代码块短语
-GroupAdd "AgentAndIDE", "ahk_exe Antigravity.exe"
-GroupAdd "AgentAndIDE", "ahk_exe Code.exe"
-GroupAdd "AgentAndIDE", "ahk_exe Cursor.exe"
-GroupAdd "AgentAndIDE", "ahk_exe Windsurf.exe"
-GroupAdd "AgentAndIDE", "ahk_exe Trae.exe"
-GroupAdd "AgentAndIDE", "ahk_exe zed.exe"
-GroupAdd "AgentAndIDE", "ahk_exe idea64.exe"
-GroupAdd "AgentAndIDE", "ahk_exe pycharm64.exe"
-GroupAdd "AgentAndIDE", "ahk_exe clion64.exe"
-GroupAdd "AgentAndIDE", "ahk_exe rustrover64.exe"
+; --- 场景分组定义（按需在数组内增删进程名） ---
+; 1. IDE、AI 工具、代码编辑器与技术写作/调试工具：保留中文输入，强制编程/Markdown 符号半角 + 代码块短语
+AgentAndIDEApps := [
+    ; AI IDE 与现代编辑器
+    "Antigravity.exe", "Code.exe", "Code - Insiders.exe", "Cursor.exe",
+    "Windsurf.exe", "Trae.exe", "Trae CN.exe", "zed.exe", "Kiro.exe", "Void.exe",
+    ; JetBrains 全家桶 & Android Studio
+    "idea64.exe", "pycharm64.exe", "webstorm64.exe", "goland64.exe", "clion64.exe",
+    "rustrover64.exe", "rider64.exe", "phpstorm64.exe", "datagrip64.exe", "rubymine64.exe",
+    "studio64.exe", "fleet.exe",
+    ; 主流传统 IDE & 轻量编辑器
+    "devenv.exe", "sublime_text.exe", "notepad++.exe", "eclipse.exe",
+    "qtcreator.exe", "DevEco Studio64.exe", "HBuilderX.exe",
+    ; Markdown 笔记 / API / 数据库工具
+    "Obsidian.exe", "Typora.exe", "Notion.exe", "Postman.exe", "Apifox.exe",
+    "DBeaver.exe", "navicat.exe"
+]
+for app in AgentAndIDEApps
+    GroupAdd "AgentAndIDE", "ahk_exe " app
 
-; 2. 纯终端与命令行场景：切入时尝试自动切英文，并强制高频符号半角兜底
-GroupAdd "TerminalApps", "ahk_exe WindowsTerminal.exe"
-GroupAdd "TerminalApps", "ahk_exe pwsh.exe"
-GroupAdd "TerminalApps", "ahk_exe powershell.exe"
-GroupAdd "TerminalApps", "ahk_exe cmd.exe"
-GroupAdd "TerminalApps", "ahk_exe mintty.exe"
-GroupAdd "TerminalApps", "ahk_exe wezterm-gui.exe"
-GroupAdd "TerminalApps", "ahk_exe alacritty.exe"
+; 2. 纯终端、Shell 与 SSH 客户端：切入时尝试自动切英文，并强制高频符号半角兜底
+TerminalAppList := [
+    ; 系统与现代终端
+    "WindowsTerminal.exe", "pwsh.exe", "powershell.exe", "cmd.exe",
+    "wezterm-gui.exe", "alacritty.exe", "kitty.exe", "hyper.exe",
+    "Tabby.exe", "Warp.exe", "rio.exe",
+    ; Git Bash / SSH 客户端
+    "mintty.exe", "ConEmu64.exe", "Cmder.exe", "Xshell.exe",
+    "MobaXterm.exe", "SecureCRT.exe", "putty.exe", "FinalShell.exe",
+    "electerm.exe", "WindTerm.exe"
+]
+for app in TerminalAppList
+    GroupAdd "TerminalApps", "ahk_exe " app
 
 ; --- 终端窗口激活时自动尝试切换为英文输入状态 ---
 global _lastActiveHwnd := 0
