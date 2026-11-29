@@ -17,6 +17,10 @@ AgentAndIDEApps := [
     ; AI IDE 与现代编辑器
     "Antigravity.exe", "Code.exe", "Code - Insiders.exe", "Cursor.exe",
     "Windsurf.exe", "Trae.exe", "Trae CN.exe", "zed.exe", "Kiro.exe", "Void.exe",
+    ; 桌面 AI Agent / 对话客户端（CLI 类 Agent 如 Claude Code / Codex / Gemini CLI 已由 TerminalApps 覆盖）
+    "Claude.exe", "ChatGPT.exe", "Cherry Studio.exe", "Chatbox.exe",
+    "LM Studio.exe", "Jan.exe", "NextChat.exe", "LobeHub.exe",
+    "Doubao.exe", "Kimi.exe",
     ; JetBrains 全家桶 & Android Studio
     "idea64.exe", "pycharm64.exe", "webstorm64.exe", "goland64.exe", "clion64.exe",
     "rustrover64.exe", "rider64.exe", "phpstorm64.exe", "datagrip64.exe", "rubymine64.exe",

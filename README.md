@@ -7,6 +7,7 @@
 1. **IDE、AI 工具与技术写作（`AgentAndIDE`）**
    - 覆盖：
      - **AI / 现代编辑器**：`Antigravity`、`VS Code`（含 Insiders）、`Cursor`、`Windsurf`、`Trae`、`Zed`、`Kiro`、`Void`
+     - **桌面 AI Agent / 对话客户端**：`Claude`、`ChatGPT`、`Cherry Studio`、`Chatbox`、`LM Studio`、`Jan`、`NextChat`、`LobeHub`、`豆包`、`Kimi`（CLI 类 Agent 如 Claude Code / Codex / Gemini CLI 已由下方终端分组覆盖）
      - **JetBrains & 传统 IDE**：`IDEA`、`PyCharm`、`WebStorm`、`GoLand`、`CLion`、`RustRover`、`Rider`、`PhpStorm`、`DataGrip`、`RubyMine`、`Android Studio`、`Fleet`、`Visual Studio`、`Sublime Text`、`Notepad++`、`Eclipse`、`Qt Creator`、`DevEco Studio`、`HBuilderX`
      - **笔记 / API / 数据库**：`Obsidian`、`Typora`、`Notion`、`Postman`、`Apifox`、`DBeaver`、`Navicat`
    - 行为：保留中文打字体验，但常用编程/Markdown 符号 `( ) [ ] { } " ' ` : ; / \ < > | ~ ^` 强制输出英文半角。
