@@ -1,28 +1,50 @@
 # wenjeInput
 
-面向 IDE 与 Agent 多场景的中文输入自动规则工具（基于 **AutoHotkey v2**），解决中英文混排时频繁切换输入法打半角符号的问题。
+面向 IDE、Agent 与终端多场景的中文输入自动规则工具（基于 **AutoHotkey v2**），解决中英文混排时频繁切换输入法打半角符号的问题。
+
+## 分场景预设
+
+1. **IDE 与 Agent 混排（`AgentAndIDE`）**
+   - 覆盖：`Antigravity`、`VS Code`、`Cursor`、`Windsurf`、`Trae`、`Zed`、`IntelliJ IDEA`、`PyCharm`、`CLion`、`RustRover`
+   - 行为：保留中文打字体验，但常用编程/Markdown 符号 `( ) [ ] { } " ' ` : ; / \ < > | ~ ^` 强制输出英文半角。
+   - 快捷短语：
+     - `;cb` → ```` ``` ````
+     - `;sh` / `;ps` / `;py` / `;js` / `;ts` / `;json` → 对应语言代码块头并换行
+     - `;md` → `- [ ] `
+2. **纯终端与命令行（`TerminalApps`）**
+   - 覆盖：`Windows Terminal`、`pwsh`、`powershell`、`cmd`、`mintty`、`WezTerm`、`Alacritty`
+   - 行为：切入终端窗口时尝试自动切换为英文输入状态，同时复用半角符号强制规则兜底。
+3. **日常办公与浏览器（默认放行）**
+   - 不在以上两组中的软件（微信、浏览器、记事本等）完全不受影响，保留原生中文标点（`、`、`（）`、`“”`）。
 
 ## 快速开始
 
 1. **安装 AutoHotkey v2**
-   - 前往 [AutoHotkey 官网](https://www.autohotkey.com/) 下载并安装 **v2.0+** 版本（或通过 `winget install AutoHotkey.AutoHotkey` 安装）。
-2. **启动脚本**
-   - 双击运行 [wenjeInput.ahk](./wenjeInput.ahk)，系统托盘会出现绿色的 `H` 图标。
-3. **开机自启（可选）**
-   - 按 `Win + R` 输入 `shell:startup` 回车，将 `wenjeInput.ahk` 的快捷方式放进去即可。
+   ```powershell
+   winget install --id AutoHotkey.AutoHotkey --exact
+   ```
+2. **配置开机自启（推荐：最高权限静默自启，无 UAC 弹窗）**
+   > 如果你的 IDE 或终端以管理员身份运行，普通权限的脚本会被 Windows 权限隔离（UIPI）拦截。使用计划任务以最高权限开机自启可彻底解决。
 
-## 日常调试快捷键
+   以**管理员身份**打开终端，在仓库根目录执行：
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\setup-autostart.ps1
+   ```
+   如需卸载自启任务：
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\setup-autostart.ps1 -Uninstall
+   ```
 
-- `Ctrl + Alt + R`：**一键重载脚本**（改完 `.ahk` 保存后按一下立即生效）
-- `Ctrl + Alt + P`：**暂停 / 恢复**所有规则（遇到冲突时临时关闭排查）
+## 日常控制与调试快捷键
 
-## 如何扩展更多软件场景
+- `Ctrl + Alt + R`：**一键重载脚本**（修改 `wenjeInput.ahk` 后立即生效）
+- `Ctrl + Alt + P`：**暂停 / 恢复**所有规则（临时排查冲突）
+- `Ctrl + Alt + I`：**查看当前窗口进程名**（方便将新软件添加到分组中）
 
-在 `wenjeInput.ahk` 顶部找到 `GroupAdd "AgentAndIDE", ...`，把你常用的软件进程名加进去即可，例如：
+## 扩展更多软件
+
+在 [wenjeInput.ahk](./wenjeInput.ahk) 顶部找到 `GroupAdd "AgentAndIDE", ...` 或 `GroupAdd "TerminalApps", ...`，按需追加即可：
 
 ```ahk
 GroupAdd "AgentAndIDE", "ahk_exe 你的软件进程名.exe"
 ```
-
-> **怎么查进程名？**
-> 右键托盘里的 AutoHotkey 绿色 `H` 图标 -> 选择 **Window Spy**，然后点一下目标软件窗口，顶部显示的 `ahk_exe xxx.exe` 就是进程名。
