@@ -1,5 +1,6 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
+#UseHook true
 
 ; ============================================================================
 ; wenjeInput - 面向 IDE 与 Agent 多场景的中文输入自动规则脚本 (AutoHotkey v2)
@@ -8,6 +9,7 @@
 ; --- 全局调试快捷键 ---
 ^!r::Reload()   ; Ctrl + Alt + R：修改脚本后一键重载
 ^!p::Suspend()  ; Ctrl + Alt + P：临时暂停/恢复所有热键与规则
+^!i::MsgBox("当前窗口进程名: " WinGetProcessName("A")) ; Ctrl + Alt + I：查看当前窗口进程名
 
 ; --- 场景分组定义（可按需增删进程名） ---
 ; 1. IDE 与 Agent 混排场景：保留中文输入，但常用符号强制输出英文半角
